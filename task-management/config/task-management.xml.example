@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+  <CookieProcessor sameSiteCookies="lax"/>
+  <Resource name="jdbc/TaskDB" auth="Container" type="javax.sql.DataSource"
+    driverClassName="com.mysql.cj.jdbc.Driver"
+    url="jdbc:mysql://127.0.0.1:3306/task_db?connectionTimeZone=UTC&amp;forceConnectionTimeZoneToSession=true&amp;sslMode=REQUIRED"
+    username="task_app" password="SET_LOCALLY"
+    maxTotal="12" maxIdle="6" maxWaitMillis="5000" testOnBorrow="true" validationQuery="SELECT 1"/>
+</Context>

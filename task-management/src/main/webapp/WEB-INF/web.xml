@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+  <display-name>タスク管理システム</display-name>
+  <filter><filter-name>encoding</filter-name><filter-class>task.web.filter.EncodingFilter</filter-class></filter>
+  <filter><filter-name>errors</filter-name><filter-class>task.web.filter.ErrorFilter</filter-class></filter>
+  <filter><filter-name>auth</filter-name><filter-class>task.web.filter.AuthFilter</filter-class></filter>
+  <filter><filter-name>csrf</filter-name><filter-class>task.web.filter.CsrfFilter</filter-class></filter>
+  <filter-mapping><filter-name>encoding</filter-name><url-pattern>/*</url-pattern></filter-mapping>
+  <filter-mapping><filter-name>errors</filter-name><url-pattern>/*</url-pattern></filter-mapping>
+  <filter-mapping><filter-name>auth</filter-name><url-pattern>/menu</url-pattern><url-pattern>/tasks/*</url-pattern><url-pattern>/logout</url-pattern></filter-mapping>
+  <filter-mapping><filter-name>csrf</filter-name><url-pattern>/login</url-pattern><url-pattern>/logout</url-pattern><url-pattern>/tasks/*</url-pattern></filter-mapping>
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config><http-only>true</http-only></cookie-config>
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+  <resource-ref>
+    <res-ref-name>jdbc/TaskDB</res-ref-name>
+    <res-type>javax.sql.DataSource</res-type>
+    <res-auth>Container</res-auth>
+  </resource-ref>
+</web-app>
